@@ -2,6 +2,8 @@
 
 A desktop PDF reader with an Acrobat Reader–style interface. It's built with **Electron** and **Mozilla PDF.js 5**, and it works fully offline.
 
+For how the app works inside (processes, bridge, PDF engines, Explorer thumbnails) and the design lessons learned, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Quick start
 
 ```bash
