@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="c06B5273815D4C57090F21342" Guid="*" Win64="yes"><File Id="MainExe" Name="Folio Reader.exe" ShortName="FOLIOR~1.EXE" KeyPath="yes" Source="$(var.SourceDir)/Folio Reader.exe"/></Component>
+      <Component Id="cAED4AC2DAE2CCE4F4E948DB8" Guid="*" Win64="yes"><File Id="fAED4AC2DAE2CCE4F4E948DB8" Name="LICENSE.electron.txt" ShortName="LICENS~1.TXT" KeyPath="yes" Source="$(var.SourceDir)/LICENSE.electron.txt"/></Component>
+      <Component Id="cDED0D2EEDDC4D3A5EF6E550F" Guid="*" Win64="yes"><File Id="fDED0D2EEDDC4D3A5EF6E550F" Name="LICENSES.chromium.html" ShortName="LICENS~1.HTM" KeyPath="yes" Source="$(var.SourceDir)/LICENSES.chromium.html"/></Component>
+      <Component Id="c807B615FDAB2FFF6BDDF3987" Guid="*" Win64="yes"><File Id="f807B615FDAB2FFF6BDDF3987" Name="chrome_100_percent.pak" ShortName="CHROME~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/chrome_100_percent.pak"/></Component>
+      <Component Id="c86C93ADF03B7268F957A40F8" Guid="*" Win64="yes"><File Id="f86C93ADF03B7268F957A40F8" Name="chrome_200_percent.pak" ShortName="CHROME~2.PAK" KeyPath="yes" Source="$(var.SourceDir)/chrome_200_percent.pak"/></Component>
+      <Component Id="c2AAF01ACC3166754E8A417D9" Guid="*" Win64="yes"><File Id="f2AAF01ACC3166754E8A417D9" Name="d3dcompiler_47.dll" ShortName="D3DCOM~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/d3dcompiler_47.dll"/></Component>
+      <Component Id="cFC2B7724991B8F2B0B53651C" Guid="*" Win64="yes"><File Id="fFC2B7724991B8F2B0B53651C" Name="dxcompiler.dll" ShortName="DXCOMP~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/dxcompiler.dll"/></Component>
+      <Component Id="c27CFD09789304BC043D18870" Guid="*" Win64="yes"><File Id="f27CFD09789304BC043D18870" Name="electron_wer.dll" ShortName="ELECTR~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/electron_wer.dll"/></Component>
+      <Component Id="c7DF4F49C3172BAF08377DD64" Guid="*" Win64="yes"><File Id="f7DF4F49C3172BAF08377DD64" Name="ffmpeg.dll" ShortName="FFMPEG~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/ffmpeg.dll"/></Component>
+      <Component Id="cAA60201ECAD4EE62B254DDA5" Guid="*" Win64="yes"><File Id="fAA60201ECAD4EE62B254DDA5" Name="icudtl.dat" ShortName="ICUDTL~1.DAT" KeyPath="yes" Source="$(var.SourceDir)/icudtl.dat"/></Component>
+      <Directory Id="d5E749079E5AEDB5F24E7F0D0" Name="locales" ShortName="LOCALE~1">
+        <Component Id="c58C87B8B0144670C5D370567" Guid="*" Win64="yes"><File Id="f58C87B8B0144670C5D370567" Name="af.pak" ShortName="AF~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/af.pak"/></Component>
+        <Component Id="cAB15B374F519AE7E502E95BB" Guid="*" Win64="yes"><File Id="fAB15B374F519AE7E502E95BB" Name="am.pak" ShortName="AM~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/am.pak"/></Component>
+        <Component Id="cB802960703F54B6829BADB20" Guid="*" Win64="yes"><File Id="fB802960703F54B6829BADB20" Name="ar.pak" ShortName="AR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ar.pak"/></Component>
+        <Component Id="c2EE5B37BB100825E17C95BED" Guid="*" Win64="yes"><File Id="f2EE5B37BB100825E17C95BED" Name="bg.pak" ShortName="BG~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/bg.pak"/></Component>
+        <Component Id="cB85875FFB4FB817D96F3DFBA" Guid="*" Win64="yes"><File Id="fB85875FFB4FB817D96F3DFBA" Name="bn.pak" ShortName="BN~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/bn.pak"/></Component>
+        <Component Id="c7CE9960CBE4CE560B49A9E3F" Guid="*" Win64="yes"><File Id="f7CE9960CBE4CE560B49A9E3F" Name="ca.pak" ShortName="CA~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ca.pak"/></Component>
+        <Component Id="cBEEC6D158F282CB417F1912F" Guid="*" Win64="yes"><File Id="fBEEC6D158F282CB417F1912F" Name="cs.pak" ShortName="CS~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/cs.pak"/></Component>
+        <Component Id="cF4E342721D32DDF9A7BE7B70" Guid="*" Win64="yes"><File Id="fF4E342721D32DDF9A7BE7B70" Name="da.pak" ShortName="DA~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/da.pak"/></Component>
+        <Component Id="c0B3F61EF423DDF341AF27002" Guid="*" Win64="yes"><File Id="f0B3F61EF423DDF341AF27002" Name="de.pak" ShortName="DE~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/de.pak"/></Component>
+        <Component Id="c649F8145681D15B2B729607A" Guid="*" Win64="yes"><File Id="f649F8145681D15B2B729607A" Name="el.pak" ShortName="EL~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/el.pak"/></Component>
+        <Component Id="cD42E3AAC5700C0D978B4723E" Guid="*" Win64="yes"><File Id="fD42E3AAC5700C0D978B4723E" Name="en-GB.pak" ShortName="ENGB~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/en-GB.pak"/></Component>
+        <Component Id="cD0CC588BDFECF1ADFF564A27" Guid="*" Win64="yes"><File Id="fD0CC588BDFECF1ADFF564A27" Name="en-US.pak" ShortName="ENUS~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/en-US.pak"/></Component>
+        <Component Id="c700C3A8782179487B6E551BE" Guid="*" Win64="yes"><File Id="f700C3A8782179487B6E551BE" Name="es-419.pak" ShortName="ES419~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/es-419.pak"/></Component>
+        <Component Id="cB77176AB10F2742BA744A695" Guid="*" Win64="yes"><File Id="fB77176AB10F2742BA744A695" Name="es.pak" ShortName="ES~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/es.pak"/></Component>
+        <Component Id="cE2AE1E4E4B4467E89167E8EE" Guid="*" Win64="yes"><File Id="fE2AE1E4E4B4467E89167E8EE" Name="et.pak" ShortName="ET~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/et.pak"/></Component>
+        <Component Id="c02E0E3EE424535A73A2CF00E" Guid="*" Win64="yes"><File Id="f02E0E3EE424535A73A2CF00E" Name="fa.pak" ShortName="FA~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/fa.pak"/></Component>
+        <Component Id="c25B19442A592EE81FC31573E" Guid="*" Win64="yes"><File Id="f25B19442A592EE81FC31573E" Name="fi.pak" ShortName="FI~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/fi.pak"/></Component>
+        <Component Id="c386DDEC89FBDBD56496016BC" Guid="*" Win64="yes"><File Id="f386DDEC89FBDBD56496016BC" Name="fil.pak" ShortName="FIL~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/fil.pak"/></Component>
+        <Component Id="cE85D0DAF0DF6CBE6B5988B8C" Guid="*" Win64="yes"><File Id="fE85D0DAF0DF6CBE6B5988B8C" Name="fr.pak" ShortName="FR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/fr.pak"/></Component>
+        <Component Id="cBB6A6D5AFBCE3AB0AF822EC2" Guid="*" Win64="yes"><File Id="fBB6A6D5AFBCE3AB0AF822EC2" Name="gu.pak" ShortName="GU~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/gu.pak"/></Component>
+        <Component Id="c064AA352FBBDF9574EC1936F" Guid="*" Win64="yes"><File Id="f064AA352FBBDF9574EC1936F" Name="he.pak" ShortName="HE~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/he.pak"/></Component>
+        <Component Id="c17B2A3A494B6BFBCE38A3D4E" Guid="*" Win64="yes"><File Id="f17B2A3A494B6BFBCE38A3D4E" Name="hi.pak" ShortName="HI~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/hi.pak"/></Component>
+        <Component Id="cBD9FCE1A4F01DDE729145FBC" Guid="*" Win64="yes"><File Id="fBD9FCE1A4F01DDE729145FBC" Name="hr.pak" ShortName="HR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/hr.pak"/></Component>
+        <Component Id="c4A08155E1A974DA8B923D5BA" Guid="*" Win64="yes"><File Id="f4A08155E1A974DA8B923D5BA" Name="hu.pak" ShortName="HU~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/hu.pak"/></Component>
+        <Component Id="cF36C0A16F04A0F3CF9FCF96C" Guid="*" Win64="yes"><File Id="fF36C0A16F04A0F3CF9FCF96C" Name="id.pak" ShortName="ID~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/id.pak"/></Component>
+        <Component Id="c433B85D56FEF35CEE88B7272" Guid="*" Win64="yes"><File Id="f433B85D56FEF35CEE88B7272" Name="it.pak" ShortName="IT~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/it.pak"/></Component>
+        <Component Id="c1EE628EADA72EACB68A51B58" Guid="*" Win64="yes"><File Id="f1EE628EADA72EACB68A51B58" Name="ja.pak" ShortName="JA~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ja.pak"/></Component>
+        <Component Id="cC99D344E48121184FA3240AD" Guid="*" Win64="yes"><File Id="fC99D344E48121184FA3240AD" Name="kn.pak" ShortName="KN~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/kn.pak"/></Component>
+        <Component Id="cBED258BFDD0B27FC7D292DDC" Guid="*" Win64="yes"><File Id="fBED258BFDD0B27FC7D292DDC" Name="ko.pak" ShortName="KO~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ko.pak"/></Component>
+        <Component Id="c823EB0938E8D3908B09DF595" Guid="*" Win64="yes"><File Id="f823EB0938E8D3908B09DF595" Name="lt.pak" ShortName="LT~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/lt.pak"/></Component>
+        <Component Id="c6BA07EB0A50E546FD6F18557" Guid="*" Win64="yes"><File Id="f6BA07EB0A50E546FD6F18557" Name="lv.pak" ShortName="LV~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/lv.pak"/></Component>
+        <Component Id="c63C394BACCA64D515C0578BE" Guid="*" Win64="yes"><File Id="f63C394BACCA64D515C0578BE" Name="ml.pak" ShortName="ML~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ml.pak"/></Component>
+        <Component Id="cEEF0FF175F2AF082E98D4481" Guid="*" Win64="yes"><File Id="fEEF0FF175F2AF082E98D4481" Name="mr.pak" ShortName="MR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/mr.pak"/></Component>
+        <Component Id="cA87238A664C47118E14EFC43" Guid="*" Win64="yes"><File Id="fA87238A664C47118E14EFC43" Name="ms.pak" ShortName="MS~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ms.pak"/></Component>
+        <Component Id="c9C1C5CBC677F1014F363CF5D" Guid="*" Win64="yes"><File Id="f9C1C5CBC677F1014F363CF5D" Name="nb.pak" ShortName="NB~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/nb.pak"/></Component>
+        <Component Id="c5B66CE4ACC42A8E670CA692F" Guid="*" Win64="yes"><File Id="f5B66CE4ACC42A8E670CA692F" Name="nl.pak" ShortName="NL~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/nl.pak"/></Component>
+        <Component Id="cB84B1980EA05DB4E7A69B045" Guid="*" Win64="yes"><File Id="fB84B1980EA05DB4E7A69B045" Name="pl.pak" ShortName="PL~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/pl.pak"/></Component>
+        <Component Id="c1619938FF4758BADDCB12FA4" Guid="*" Win64="yes"><File Id="f1619938FF4758BADDCB12FA4" Name="pt-BR.pak" ShortName="PTBR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/pt-BR.pak"/></Component>
+        <Component Id="cB7391B7345670058EAC89088" Guid="*" Win64="yes"><File Id="fB7391B7345670058EAC89088" Name="pt-PT.pak" ShortName="PTPT~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/pt-PT.pak"/></Component>
+        <Component Id="c388AD12BFBF211EBC6958757" Guid="*" Win64="yes"><File Id="f388AD12BFBF211EBC6958757" Name="ro.pak" ShortName="RO~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ro.pak"/></Component>
+        <Component Id="cB17C272AD20F377D95D160CB" Guid="*" Win64="yes"><File Id="fB17C272AD20F377D95D160CB" Name="ru.pak" ShortName="RU~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ru.pak"/></Component>
+        <Component Id="c10A46037F76AAE5391783F14" Guid="*" Win64="yes"><File Id="f10A46037F76AAE5391783F14" Name="sk.pak" ShortName="SK~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/sk.pak"/></Component>
+        <Component Id="c5ED25F0FCE89042F34217AA8" Guid="*" Win64="yes"><File Id="f5ED25F0FCE89042F34217AA8" Name="sl.pak" ShortName="SL~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/sl.pak"/></Component>
+        <Component Id="c26A7EBA814EF7DAE57F4F56D" Guid="*" Win64="yes"><File Id="f26A7EBA814EF7DAE57F4F56D" Name="sr.pak" ShortName="SR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/sr.pak"/></Component>
+        <Component Id="c9D698D100A2759CE72F1F608" Guid="*" Win64="yes"><File Id="f9D698D100A2759CE72F1F608" Name="sv.pak" ShortName="SV~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/sv.pak"/></Component>
+        <Component Id="cA15048B33AE6F190C564661A" Guid="*" Win64="yes"><File Id="fA15048B33AE6F190C564661A" Name="sw.pak" ShortName="SW~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/sw.pak"/></Component>
+        <Component Id="cE0B910500AFB448E696D8999" Guid="*" Win64="yes"><File Id="fE0B910500AFB448E696D8999" Name="ta.pak" ShortName="TA~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ta.pak"/></Component>
+        <Component Id="c20B3349EB0A7F91A48A710AE" Guid="*" Win64="yes"><File Id="f20B3349EB0A7F91A48A710AE" Name="te.pak" ShortName="TE~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/te.pak"/></Component>
+        <Component Id="c80D5A2D4736FA85DC19C025D" Guid="*" Win64="yes"><File Id="f80D5A2D4736FA85DC19C025D" Name="th.pak" ShortName="TH~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/th.pak"/></Component>
+        <Component Id="c9F08B82A7FA2878803C61EE4" Guid="*" Win64="yes"><File Id="f9F08B82A7FA2878803C61EE4" Name="tr.pak" ShortName="TR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/tr.pak"/></Component>
+        <Component Id="c0E9538F5E8E940AC6BDE47F4" Guid="*" Win64="yes"><File Id="f0E9538F5E8E940AC6BDE47F4" Name="uk.pak" ShortName="UK~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/uk.pak"/></Component>
+        <Component Id="c9CCB64F0D44AD9444AB78EE1" Guid="*" Win64="yes"><File Id="f9CCB64F0D44AD9444AB78EE1" Name="ur.pak" ShortName="UR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/ur.pak"/></Component>
+        <Component Id="c7349B16A4C9EA202825C789E" Guid="*" Win64="yes"><File Id="f7349B16A4C9EA202825C789E" Name="vi.pak" ShortName="VI~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/vi.pak"/></Component>
+        <Component Id="cC18E6EC9771CCF835A2E2AEB" Guid="*" Win64="yes"><File Id="fC18E6EC9771CCF835A2E2AEB" Name="zh-CN.pak" ShortName="ZHCN~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/zh-CN.pak"/></Component>
+        <Component Id="c44F30A3A9639030AE3D1027D" Guid="*" Win64="yes"><File Id="f44F30A3A9639030AE3D1027D" Name="zh-TW.pak" ShortName="ZHTW~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/locales/zh-TW.pak"/></Component>
+      </Directory>
+      <Directory Id="d55B558C7EF820E6E00E5993B" Name="resources" ShortName="RESOUR~1">
+        <Component Id="c02D2C9CC818512641BCCAF37" Guid="*" Win64="yes"><File Id="f02D2C9CC818512641BCCAF37" Name="app.asar" ShortName="APP~1.ASA" KeyPath="yes" Source="$(var.SourceDir)/resources/app.asar"/></Component>
+        <Directory Id="dC51D33885510F143C939E9B7" Name="thumbnails" ShortName="THUMBN~1">
+          <Component Id="c3F54C26719A7652AE2FC424D" Guid="*" Win64="yes"><File Id="f3F54C26719A7652AE2FC424D" Name="PDFIUM-LICENSE.txt" ShortName="PDFIUM~1.TXT" KeyPath="yes" Source="$(var.SourceDir)/resources/thumbnails/PDFIUM-LICENSE.txt"/></Component>
+          <Component Id="cBE5FBEB3C837C774448824E5" Guid="*" Win64="yes"><File Id="fBE5FBEB3C837C774448824E5" Name="folio-thumbnails.dll" ShortName="FOLIOT~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/resources/thumbnails/folio-thumbnails.dll"/></Component>
+          <Component Id="c0F45611DD7B21418BBA53177" Guid="*" Win64="yes"><File Id="f0F45611DD7B21418BBA53177" Name="pdfium.dll" ShortName="PDFIUM~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/resources/thumbnails/pdfium.dll"/></Component>
+        </Directory>
+      </Directory>
+      <Component Id="c33F1EFD55F8716D29C66D42F" Guid="*" Win64="yes"><File Id="f33F1EFD55F8716D29C66D42F" Name="resources.pak" ShortName="RESOUR~1.PAK" KeyPath="yes" Source="$(var.SourceDir)/resources.pak"/></Component>
+      <Component Id="c04E693900D81D0ABC75D90AD" Guid="*" Win64="yes"><File Id="f04E693900D81D0ABC75D90AD" Name="snapshot_blob.bin" ShortName="SNAPSH~1.BIN" KeyPath="yes" Source="$(var.SourceDir)/snapshot_blob.bin"/></Component>
+      <Component Id="cDDFA332AF06CDCAB2C9B9B51" Guid="*" Win64="yes"><File Id="fDDFA332AF06CDCAB2C9B9B51" Name="v8_context_snapshot.bin" ShortName="V8_CON~1.BIN" KeyPath="yes" Source="$(var.SourceDir)/v8_context_snapshot.bin"/></Component>
+      <Component Id="cF33D0B55260F74E1D2EB900A" Guid="*" Win64="yes"><File Id="fF33D0B55260F74E1D2EB900A" Name="vk_swiftshader.dll" ShortName="VK_SWI~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/vk_swiftshader.dll"/></Component>
+      <Component Id="cBFE081984B3F7131471DC26B" Guid="*" Win64="yes"><File Id="fBFE081984B3F7131471DC26B" Name="vk_swiftshader_icd.json" ShortName="VK_SWI~1.JSO" KeyPath="yes" Source="$(var.SourceDir)/vk_swiftshader_icd.json"/></Component>
+      <Component Id="cF8EB409F22369D4FB903A450" Guid="*" Win64="yes"><File Id="fF8EB409F22369D4FB903A450" Name="vulkan-1.dll" ShortName="VULKAN~1.DLL" KeyPath="yes" Source="$(var.SourceDir)/vulkan-1.dll"/></Component>
+    </DirectoryRef>
+    <ComponentGroup Id="AppFiles">
+      <ComponentRef Id="c06B5273815D4C57090F21342"/>
+      <ComponentRef Id="cAED4AC2DAE2CCE4F4E948DB8"/>
+      <ComponentRef Id="cDED0D2EEDDC4D3A5EF6E550F"/>
+      <ComponentRef Id="c807B615FDAB2FFF6BDDF3987"/>
+      <ComponentRef Id="c86C93ADF03B7268F957A40F8"/>
+      <ComponentRef Id="c2AAF01ACC3166754E8A417D9"/>
+      <ComponentRef Id="cFC2B7724991B8F2B0B53651C"/>
+      <ComponentRef Id="c27CFD09789304BC043D18870"/>
+      <ComponentRef Id="c7DF4F49C3172BAF08377DD64"/>
+      <ComponentRef Id="cAA60201ECAD4EE62B254DDA5"/>
+      <ComponentRef Id="c58C87B8B0144670C5D370567"/>
+      <ComponentRef Id="cAB15B374F519AE7E502E95BB"/>
+      <ComponentRef Id="cB802960703F54B6829BADB20"/>
+      <ComponentRef Id="c2EE5B37BB100825E17C95BED"/>
+      <ComponentRef Id="cB85875FFB4FB817D96F3DFBA"/>
+      <ComponentRef Id="c7CE9960CBE4CE560B49A9E3F"/>
+      <ComponentRef Id="cBEEC6D158F282CB417F1912F"/>
+      <ComponentRef Id="cF4E342721D32DDF9A7BE7B70"/>
+      <ComponentRef Id="c0B3F61EF423DDF341AF27002"/>
+      <ComponentRef Id="c649F8145681D15B2B729607A"/>
+      <ComponentRef Id="cD42E3AAC5700C0D978B4723E"/>
+      <ComponentRef Id="cD0CC588BDFECF1ADFF564A27"/>
+      <ComponentRef Id="c700C3A8782179487B6E551BE"/>
+      <ComponentRef Id="cB77176AB10F2742BA744A695"/>
+      <ComponentRef Id="cE2AE1E4E4B4467E89167E8EE"/>
+      <ComponentRef Id="c02E0E3EE424535A73A2CF00E"/>
+      <ComponentRef Id="c25B19442A592EE81FC31573E"/>
+      <ComponentRef Id="c386DDEC89FBDBD56496016BC"/>
+      <ComponentRef Id="cE85D0DAF0DF6CBE6B5988B8C"/>
+      <ComponentRef Id="cBB6A6D5AFBCE3AB0AF822EC2"/>
+      <ComponentRef Id="c064AA352FBBDF9574EC1936F"/>
+      <ComponentRef Id="c17B2A3A494B6BFBCE38A3D4E"/>
+      <ComponentRef Id="cBD9FCE1A4F01DDE729145FBC"/>
+      <ComponentRef Id="c4A08155E1A974DA8B923D5BA"/>
+      <ComponentRef Id="cF36C0A16F04A0F3CF9FCF96C"/>
+      <ComponentRef Id="c433B85D56FEF35CEE88B7272"/>
+      <ComponentRef Id="c1EE628EADA72EACB68A51B58"/>
+      <ComponentRef Id="cC99D344E48121184FA3240AD"/>
+      <ComponentRef Id="cBED258BFDD0B27FC7D292DDC"/>
+      <ComponentRef Id="c823EB0938E8D3908B09DF595"/>
+      <ComponentRef Id="c6BA07EB0A50E546FD6F18557"/>
+      <ComponentRef Id="c63C394BACCA64D515C0578BE"/>
+      <ComponentRef Id="cEEF0FF175F2AF082E98D4481"/>
+      <ComponentRef Id="cA87238A664C47118E14EFC43"/>
+      <ComponentRef Id="c9C1C5CBC677F1014F363CF5D"/>
+      <ComponentRef Id="c5B66CE4ACC42A8E670CA692F"/>
+      <ComponentRef Id="cB84B1980EA05DB4E7A69B045"/>
+      <ComponentRef Id="c1619938FF4758BADDCB12FA4"/>
+      <ComponentRef Id="cB7391B7345670058EAC89088"/>
+      <ComponentRef Id="c388AD12BFBF211EBC6958757"/>
+      <ComponentRef Id="cB17C272AD20F377D95D160CB"/>
+      <ComponentRef Id="c10A46037F76AAE5391783F14"/>
+      <ComponentRef Id="c5ED25F0FCE89042F34217AA8"/>
+      <ComponentRef Id="c26A7EBA814EF7DAE57F4F56D"/>
+      <ComponentRef Id="c9D698D100A2759CE72F1F608"/>
+      <ComponentRef Id="cA15048B33AE6F190C564661A"/>
+      <ComponentRef Id="cE0B910500AFB448E696D8999"/>
+      <ComponentRef Id="c20B3349EB0A7F91A48A710AE"/>
+      <ComponentRef Id="c80D5A2D4736FA85DC19C025D"/>
+      <ComponentRef Id="c9F08B82A7FA2878803C61EE4"/>
+      <ComponentRef Id="c0E9538F5E8E940AC6BDE47F4"/>
+      <ComponentRef Id="c9CCB64F0D44AD9444AB78EE1"/>
+      <ComponentRef Id="c7349B16A4C9EA202825C789E"/>
+      <ComponentRef Id="cC18E6EC9771CCF835A2E2AEB"/>
+      <ComponentRef Id="c44F30A3A9639030AE3D1027D"/>
+      <ComponentRef Id="c02D2C9CC818512641BCCAF37"/>
+      <ComponentRef Id="c3F54C26719A7652AE2FC424D"/>
+      <ComponentRef Id="cBE5FBEB3C837C774448824E5"/>
+      <ComponentRef Id="c0F45611DD7B21418BBA53177"/>
+      <ComponentRef Id="c33F1EFD55F8716D29C66D42F"/>
+      <ComponentRef Id="c04E693900D81D0ABC75D90AD"/>
+      <ComponentRef Id="cDDFA332AF06CDCAB2C9B9B51"/>
+      <ComponentRef Id="cF33D0B55260F74E1D2EB900A"/>
+      <ComponentRef Id="cBFE081984B3F7131471DC26B"/>
+      <ComponentRef Id="cF8EB409F22369D4FB903A450"/>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

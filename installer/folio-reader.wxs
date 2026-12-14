@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folio Reader — MSI package (per-machine, for IT/Intune/GPO deployment).
+     Build on Linux:  wixl -a x64 -D SourceDir=../release/win-unpacked folio-reader.wxs files.wxs -o "Folio Reader 1.0.10.msi"
+                      python3 add_short_names.py files.wxs folio-reader.wxs "Folio Reader 1.0.10.msi"   (wixl ignores ShortName)
+     Build on Windows (WiX 3): candle/light with the same two files. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Folio Reader" Language="1033" Version="1.0.10" Manufacturer="Folio"
+           UpgradeCode="6C1E8E5B-3F2A-4C55-9C1B-2D7A9E4F1A10">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"
+             Description="Folio Reader 1.0.10" Comments="PDF reader" Manufacturer="Folio"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Folio Reader is already installed."/>
+    <Media Id="1" Cabinet="app.cab" EmbedCab="yes" CompressionLevel="high"/>
+
+    <Icon Id="AppIcon.ico" SourceFile="../assets/icon.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico"/>
+    <Property Id="ARPNOMODIFY" Value="1"/>
+    <Property Id="ARPNOREPAIR" Value="1"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="Folio Reader" ShortName="FOLIOR~1"/>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+    </Directory>
+
+    <DirectoryRef Id="ProgramMenuFolder">
+      <Component Id="StartMenuShortcut" Guid="0E0C6E43-8D1B-4B0F-A5F4-6E3F1B5A7C21" Win64="yes">
+        <Shortcut Id="StartMenuLnk" Name="Folio Reader" ShortName="FOLIOR~1" Description="View and annotate PDF documents"
+                  Target="[INSTALLDIR]Folio Reader.exe" WorkingDirectory="INSTALLDIR" Icon="AppIcon.ico"/>
+        <RegistryValue Root="HKLM" Key="Software\FolioReader" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="7A2D9C55-1E3B-4F6A-8B2C-9D4E5F6A7B32" Win64="yes">
+        <Shortcut Id="DesktopLnk" Name="Folio Reader" ShortName="FOLIOR~1" Target="[INSTALLDIR]Folio Reader.exe"
+                  WorkingDirectory="INSTALLDIR" Icon="AppIcon.ico"/>
+        <RegistryValue Root="HKLM" Key="Software\FolioReader" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </DirectoryRef>
+
+    <!-- "Open with" for .pdf, plus Default-apps registration. Does not change the current default PDF app. -->
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="PdfAssociation" Guid="3B8F2E71-6C4D-4A9E-B1F2-5D7C8E9A0B43" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\Classes\FolioReader.PDF" Type="string" Value="PDF Document" KeyPath="yes"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\FolioReader.PDF\DefaultIcon" Type="string" Value="&quot;[INSTALLDIR]Folio Reader.exe&quot;,0"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\FolioReader.PDF\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]Folio Reader.exe&quot; &quot;%1&quot;"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\OpenWithProgids" Name="FolioReader.PDF" Type="string" Value=""/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\Folio Reader.exe" Name="FriendlyAppName" Type="string" Value="Folio Reader"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\Folio Reader.exe\SupportedTypes" Name=".pdf" Type="string" Value=""/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\Applications\Folio Reader.exe\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]Folio Reader.exe&quot; &quot;%1&quot;"/>
+        <RegistryValue Root="HKLM" Key="Software\FolioReader\Capabilities" Name="ApplicationName" Type="string" Value="Folio Reader"/>
+        <RegistryValue Root="HKLM" Key="Software\FolioReader\Capabilities" Name="ApplicationDescription" Type="string" Value="View, search, print and annotate PDF documents"/>
+        <RegistryValue Root="HKLM" Key="Software\FolioReader\Capabilities\FileAssociations" Name=".pdf" Type="string" Value="FolioReader.PDF"/>
+        <RegistryValue Root="HKLM" Key="Software\RegisteredApplications" Name="Folio Reader" Type="string" Value="Software\FolioReader\Capabilities"/>
+      </Component>
+    </DirectoryRef>
+
+    <!-- Explorer thumbnails for PDF files (page 1 preview), rendered by resources\thumbnails\folio-thumbnails.dll -->
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="ThumbnailHandler" Guid="5B0C2D8E-7A41-4E6F-9C3A-1F2E8D7B6A54" Win64="yes">
+        <RegistryValue Root="HKLM" Key="Software\Classes\CLSID\{36DC0A6E-5BE7-4FCA-9630-99EF00B36684}" Type="string" Value="Folio Reader PDF Thumbnail Handler" KeyPath="yes"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\CLSID\{36DC0A6E-5BE7-4FCA-9630-99EF00B36684}\InprocServer32" Type="string" Value="[INSTALLDIR]resources\thumbnails\folio-thumbnails.dll"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\CLSID\{36DC0A6E-5BE7-4FCA-9630-99EF00B36684}\InprocServer32" Name="ThreadingModel" Type="string" Value="Apartment"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\.pdf\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}" Type="string" Value="{36DC0A6E-5BE7-4FCA-9630-99EF00B36684}"/>
+        <RegistryValue Root="HKLM" Key="Software\Classes\FolioReader.PDF\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}" Type="string" Value="{36DC0A6E-5BE7-4FCA-9630-99EF00B36684}"/>
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Main" Title="Folio Reader" Level="1">
+      <ComponentRef Id="ThumbnailHandler"/>
+      <ComponentGroupRef Id="AppFiles"/>
+      <ComponentRef Id="StartMenuShortcut"/>
+      <ComponentRef Id="DesktopShortcut"/>
+      <ComponentRef Id="PdfAssociation"/>
+    </Feature>
+  </Product>
+</Wix>

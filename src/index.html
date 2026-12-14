@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio Reader</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" class="no-doc">
+
+  <!-- Tab strip: Home + one tab per open document -->
+  <header id="tabbar">
+    <div class="tab home-tab active" role="tab" data-tab="home" title="Home">
+      <span class="ico" data-icon="home"></span><span class="tab-title">Home</span>
+      <button class="tab-close" title="Close Home tab" data-icon="close"></button>
+    </div>
+    <div id="tabStrip">
+      <div id="tabs" role="tablist"></div>
+      <button id="moreTabsBtn" class="tabbar-btn more-tabs" data-menu="tabsMenu" title="More open documents" hidden></button>
+      <button id="newTabBtn" class="tabbar-btn" title="Open a file (Ctrl+O)" data-icon="plus"></button>
+    </div>
+    <button id="themeBtn" class="tabbar-btn" title="Switch light/dark theme" data-icon="moon"></button>
+  </header>
+
+  <!-- Main toolbar (only meaningful when a document is active) -->
+  <div id="toolbar" role="toolbar">
+    <div class="tb-group">
+      <button class="tb" data-cmd="toggle-sidebar" title="Show/hide navigation pane (F4)" data-icon="sidebar"></button>
+      <span class="tb-sep"></span>
+      <button class="tb" data-cmd="open" title="Open (Ctrl+O)" data-icon="open"></button>
+      <button class="tb" data-cmd="save" title="Save (Ctrl+S)" data-icon="save" id="saveBtn"></button>
+      <button class="tb" data-cmd="print" title="Print (Ctrl+P)" data-icon="print"></button>
+      <button class="tb" data-cmd="find" title="Find text (Ctrl+F)" data-icon="search"></button>
+    </div>
+
+    <div class="tb-group tb-center">
+      <button class="tb" data-cmd="prev-page" title="Previous page (←)" data-icon="up"></button>
+      <button class="tb" data-cmd="next-page" title="Next page (→)" data-icon="down"></button>
+      <span class="page-box">
+        <input id="pageInput" type="text" inputmode="numeric" value="" aria-label="Page number" disabled>
+        <span id="pageCount" class="muted">/ 0</span>
+      </span>
+      <span class="tb-sep"></span>
+      <button class="tb tool" data-cmd="tool-select" title="Select text (V)" data-icon="cursor" data-tool="select"></button>
+      <button class="tb tool" data-cmd="tool-hand" title="Hand tool (H)" data-icon="hand" data-tool="hand"></button>
+      <span class="tb-sep"></span>
+      <button class="tb" data-cmd="zoom-out" title="Zoom out (Ctrl+-)" data-icon="zoomOut"></button>
+      <select id="zoomSelect" title="Zoom" aria-label="Zoom">
+        <option value="auto">Automatic</option>
+        <option value="page-fit">Fit Page</option>
+        <option value="page-width">Fit Width</option>
+        <option value="page-actual">Actual Size</option>
+        <option disabled>──────</option>
+        <option value="0.5">50%</option>
+        <option value="0.75">75%</option>
+        <option value="1">100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+        <option value="2">200%</option>
+        <option value="3">300%</option>
+        <option value="4">400%</option>
+        <option id="customZoom" value="custom" hidden></option>
+      </select>
+      <button class="tb" data-cmd="zoom-in" title="Zoom in (Ctrl+=)" data-icon="zoomIn"></button>
+      <button class="tb" data-cmd="zoom-cycle-fit" title="Fit page / fit width" data-icon="fitPage" id="fitBtn"></button>
+      <span class="tb-sep"></span>
+      <button class="tb" data-cmd="rotate-ccw" title="Rotate counterclockwise (Ctrl+Shift+-)" data-icon="rotateCcw"></button>
+      <button class="tb" data-cmd="rotate-cw" title="Rotate clockwise (Ctrl+Shift+=)" data-icon="rotate"></button>
+      <div class="dropdown">
+        <button class="tb has-caret" data-menu="layoutMenu" title="Page display" data-icon="layout"></button>
+        <div class="menu" id="layoutMenu" role="menu">
+          <button class="menu-item" data-cmd="layout-single"><span class="check"></span>Single Page View</button>
+          <button class="menu-item" data-cmd="layout-scroll"><span class="check"></span>Enable Scrolling</button>
+          <button class="menu-item" data-cmd="layout-two"><span class="check"></span>Two Page View</button>
+          <button class="menu-item" data-cmd="layout-two-scroll"><span class="check"></span>Two Page Scrolling</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" data-cmd="toggle-cover"><span class="check"></span>Show Cover Page in Two Page View</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tb-group tb-right">
+      <button class="tb tool" data-cmd="tool-highlight" title="Highlight text (U)" data-icon="highlight" data-tool="highlight"></button>
+      <button class="tb tool" data-cmd="tool-text" title="Add text comment (T)" data-icon="text" data-tool="text"></button>
+      <button class="tb tool" data-cmd="tool-draw" title="Draw free form (D)" data-icon="draw" data-tool="draw"></button>
+      <div class="dropdown">
+        <button class="tb color-btn" data-menu="colorMenu" title="Annotation colour" id="colorBtn"><span id="colorSwatch"></span></button>
+        <div class="menu right color-menu" id="colorMenu" role="menu"></div>
+      </div>
+      <span class="tb-sep"></span>
+      <button class="tb" data-cmd="read-mode" title="Read mode (Ctrl+H)" data-icon="readMode"></button>
+      <button class="tb" data-cmd="full-screen" title="Full screen mode (Ctrl+L)" data-icon="fullscreen"></button>
+      <button class="tb" data-cmd="preferences" title="Preferences (Ctrl+K)" data-icon="gear"></button>
+      <div class="dropdown">
+        <button class="tb" data-menu="moreMenu" title="More" data-icon="more"></button>
+        <div class="menu right" id="moreMenu" role="menu">
+          <button class="menu-item" data-cmd="save-as"><span class="check"></span>Save As…<kbd>Ctrl+Shift+S</kbd></button>
+          <button class="menu-item" data-cmd="properties"><span class="check"></span>Document Properties…<kbd>Ctrl+D</kbd></button>
+          <button class="menu-item electron-only" data-cmd="reveal"><span class="check"></span>Show in Folder</button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" data-cmd="first-page"><span class="check"></span>First Page<kbd>Home</kbd></button>
+          <button class="menu-item" data-cmd="last-page"><span class="check"></span>Last Page<kbd>End</kbd></button>
+          <button class="menu-item" data-cmd="goto-page"><span class="check"></span>Go to Page…<kbd>Ctrl+Shift+N</kbd></button>
+          <div class="menu-sep"></div>
+          <button class="menu-item" data-cmd="show-home"><span class="check"></span>Show Home Tab</button>
+          <button class="menu-item" data-cmd="preferences"><span class="check"></span>Preferences…<kbd>Ctrl+K</kbd></button>
+          <button class="menu-item" data-cmd="shortcuts"><span class="check"></span>Keyboard Shortcuts<kbd>F1</kbd></button>
+          <button class="menu-item electron-only" data-cmd="open-log"><span class="check"></span>Open Log File</button>
+          <button class="menu-item" data-cmd="about"><span class="check"></span>About Folio Reader</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Find bar -->
+  <div id="findbar" hidden>
+    <span class="ico" data-icon="search"></span>
+    <input id="findInput" type="search" placeholder="Find in document" aria-label="Find in document" spellcheck="false">
+    <span id="findCount" class="muted"></span>
+    <button class="tb small" data-cmd="find-prev" title="Previous (Shift+Enter)" data-icon="up"></button>
+    <button class="tb small" data-cmd="find-next" title="Next (Enter)" data-icon="down"></button>
+    <label class="chk"><input type="checkbox" id="findCase"> Match case</label>
+    <label class="chk"><input type="checkbox" id="findWord"> Whole words</label>
+    <label class="chk"><input type="checkbox" id="findHighlight" checked> Highlight all</label>
+    <button class="tb small" data-cmd="find-close" title="Close (Esc)" data-icon="close"></button>
+  </div>
+
+  <main id="workspace">
+    <!-- Left navigation rail + panel -->
+    <nav id="navrail" aria-label="Navigation pane">
+      <button class="rail-btn active" data-panel="thumbs" title="Page Thumbnails" data-icon="thumbs"></button>
+      <button class="rail-btn" data-panel="outline" title="Bookmarks" data-icon="bookmark"></button>
+      <button class="rail-btn" data-panel="attachments" title="Attachments" data-icon="attach"></button>
+    </nav>
+    <aside id="sidepanel">
+      <div class="panel-head"><span id="panelTitle">Page Thumbnails</span>
+        <span class="panel-actions">
+          <button class="tb small outline-only" data-cmd="outline-expand-all" title="Expand all bookmarks" data-icon="expandAll"></button>
+          <button class="tb small outline-only" data-cmd="outline-collapse-all" title="Collapse all bookmarks" data-icon="collapseAll"></button>
+          <button class="tb small" data-cmd="toggle-sidebar" title="Close pane" data-icon="close"></button>
+        </span>
+      </div>
+      <div id="panelBody"></div>
+      <div id="panelResizer" title="Drag to resize"></div>
+    </aside>
+
+    <section id="docArea"></section>
+
+    <!-- Home screen -->
+    <section id="home">
+      <div class="home-inner">
+        <div class="home-hero">
+          <div class="home-logo">
+            <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="4" y="4" width="40" height="40" rx="9" fill="#D7373F"/><path d="M16 34V14h14M16 24h11" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div>
+            <h1>Welcome to Folio Reader</h1>
+            <p class="muted">View, search, print, highlight and annotate PDF documents.</p>
+          </div>
+          <span class="home-actions">
+            <button class="btn" data-cmd="preferences"><span class="ico" data-icon="gear"></span>Preferences</button>
+            <button class="btn primary" data-cmd="open"><span class="ico" data-icon="open"></span>Open file</button>
+          </span>
+        </div>
+        <div id="dropZone" class="drop-zone">
+          <span class="ico big" data-icon="file"></span>
+          <div><strong>Drop PDF files here</strong> to open them, or press <kbd>Ctrl</kbd>+<kbd>O</kbd></div>
+        </div>
+        <div class="home-recent">
+          <h2>Recent</h2>
+          <table id="recentTable">
+            <thead><tr><th>Name</th><th>Location</th><th>Opened</th><th>Size</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="recentEmpty" class="muted">Files you open will appear here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating controls used in Read Mode / Full Screen -->
+  <div id="floatbar">
+    <button class="tb" data-cmd="prev-page" data-icon="left" title="Previous page"></button>
+    <span id="floatPage" class="muted"></span>
+    <button class="tb" data-cmd="next-page" data-icon="right" title="Next page"></button>
+    <span class="tb-sep"></span>
+    <button class="tb" data-cmd="zoom-out" data-icon="zoomOut" title="Zoom out"></button>
+    <button class="tb" data-cmd="zoom-in" data-icon="zoomIn" title="Zoom in"></button>
+    <span class="tb-sep"></span>
+    <button class="tb" data-cmd="exit-modes" data-icon="close" title="Exit (Esc)"></button>
+  </div>
+
+  <div id="dragOverlay"><div>Drop to open</div></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="ctxMenu" class="menu" role="menu"></div>
+  <div id="tabsMenu" class="menu tabs-menu" role="menu"></div>
+</div>
+
+<!-- Dialogs -->
+<dialog id="propsDialog" class="dlg">
+  <h3>Document Properties</h3>
+  <div class="dlg-tabs"><span class="active">Description</span></div>
+  <dl id="propsList"></dl>
+  <div class="dlg-actions"><button class="btn primary" value="close" data-close>OK</button></div>
+</dialog>
+
+<dialog id="passwordDialog" class="dlg">
+  <form method="dialog">
+    <h3>Password</h3>
+    <p id="passwordMsg">This document is password protected. Please enter a Document Open Password.</p>
+    <input id="passwordInput" type="password" autocomplete="off" aria-label="Password">
+    <div class="dlg-actions">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="gotoDialog" class="dlg small">
+  <form method="dialog">
+    <h3>Go to Page</h3>
+    <p class="muted" id="gotoRange"></p>
+    <input id="gotoInput" type="number" min="1" aria-label="Page number">
+    <div class="dlg-actions">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn primary" value="ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="dlg small">
+  <form method="dialog">
+    <h3 id="confirmTitle">Folio Reader</h3>
+    <p id="confirmMsg"></p>
+    <div class="dlg-actions" id="confirmButtons"></div>
+  </form>
+</dialog>
+
+<dialog id="prefsDialog" class="dlg">
+  <h3>Preferences</h3>
+  <div class="pref-section">
+    <h4>Startup</h4>
+    <label class="pref-row">
+      <input type="checkbox" id="prefRestore">
+      <span><strong>Restore last session</strong><br>
+        <span class="muted">Restore all tabs opened in the last session automatically when starting the application again (including the page you were on).</span></span>
+    </label>
+    <p class="muted pref-note" id="prefRestoreNote" hidden>Only available in the desktop app, because a browser can't reopen files by their location.</p>
+    <label class="pref-row">
+      <input type="checkbox" id="prefHome">
+      <span><strong>Show the Home tab</strong></span>
+    </label>
+  </div>
+  <div class="pref-section">
+    <h4>Appearance</h4>
+    <label class="pref-row inline"><input type="radio" name="prefTheme" value="light"> Light</label>
+    <label class="pref-row inline"><input type="radio" name="prefTheme" value="dark"> Dark</label>
+  </div>
+  <div class="dlg-actions"><button class="btn primary" data-close>Done</button></div>
+</dialog>
+
+<dialog id="shortcutsDialog" class="dlg wide">
+  <h3>Keyboard Shortcuts</h3>
+  <div id="shortcutsList" class="shortcuts"></div>
+  <div class="dlg-actions"><button class="btn primary" data-close>Close</button></div>
+</dialog>
+
+<dialog id="aboutDialog" class="dlg small">
+  <h3>About Folio Reader</h3>
+  <p>Folio Reader <span id="aboutVersion"></span></p>
+  <p class="muted">A desktop PDF reader built with Electron and Mozilla PDF.js (Apache-2.0).</p>
+  <div class="dlg-actions"><button class="btn primary" data-close>OK</button></div>
+</dialog>
+
+<dialog id="printDialog" class="dlg small">
+  <h3>Preparing to print…</h3>
+  <progress id="printProgress" max="100" value="0"></progress>
+  <p class="muted" id="printStatus"></p>
+  <div class="dlg-actions"><button class="btn" id="printCancel">Cancel</button></div>
+</dialog>
+
+<div id="printContainer"></div>
+<input id="fileInput" type="file" accept="application/pdf,.pdf" multiple hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
